@@ -1,0 +1,6 @@
+{
+  "name": "AwaazSetu",
+  "description": "Your Voice. Your Paperwork. Simplified. Voice-first AI form-filling assistant for Indian citizens.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
