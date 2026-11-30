@@ -1,78 +1,239 @@
-# AwaazSetu — Voice-First AI Form Filling Assistant (Web Demo)
+# 🇮🇳 AwaazSetu — Your Voice. Your Paperwork. Simplified.
 
-**Your Voice. Your Paperwork. Simplified.**
+### Breaking language and paperwork barriers with AI-powered voice assistance.
 
-AwaazSetu is a voice-first web prototype built for the **Scaler × Wispr Flow – Build for Bharat** hackathon (Round 2). It helps Indian citizens understand and complete government, banking, and financial forms through simple one-question-at-a-time voice and text conversations in **English**, **Hindi**, and **Hinglish**.
+<p align="center">
+  <strong>Speak naturally. Understand forms. Fill them with confidence.</strong>
+</p>
 
-> **Disclaimer:** AwaazSetu is an independent citizen-assistance prototype, not an official government portal, UIDAI, Income Tax/NSDL/UTIITSL, India Post, or bank authority. All forms, sample citizen records, OTPs, and submissions in this web demo are fictional and simulated.
+<p align="center">
+  <img src="public/assets/AwaazSetu_Government_Forms_Journey_38f50516.png" alt="AwaazSetu — Government Forms Journey" width="850"/>
+</p>
+
+<p align="center">
+  <strong>Scaler × Wispr Flow — Build for Bharat | Round 2</strong>
+</p>
 
 ---
 
-## Quick Start with Docker Compose (Recommended)
+## 🌟 What is AwaazSetu?
 
-No `.env` file, no Gemini API key, and no external database are required.
+Filling out a form should not require understanding complicated language, navigating confusing fields, or asking someone else for help.
+
+**AwaazSetu** is an AI-powered, voice-first form-filling assistant designed to make paperwork simpler and more accessible for people across India.
+
+It allows users to interact with forms through natural conversations in **English, Hindi and Hinglish**, instead of struggling with complex instructions and unfamiliar terminology.
+
+Whether someone wants assistance with a bank account application, a PAN-related form, a scholarship application, or an unfamiliar physical document, AwaazSetu guides them through the process one question at a time.
+
+The idea is simple:
+
+**Enter your information once. Reuse it whenever you need it. Let your voice do the talking.**
+
+### 💡 Why AwaazSetu?
+
+- **Awaaz (आवाज़):** Your voice.
+- **Setu (सेतु):** A bridge.
+
+AwaazSetu acts as a bridge between people and paperwork by making form-filling more conversational, understandable and accessible.
+
+---
+
+## 🚀 Key Features
+
+### 1. 🎙️ Voice-First Interaction
+- Answer questions naturally using your voice.
+- Interact in English, Hindi and Hinglish.
+- Listen to questions through browser-based text-to-speech.
+- Use speech recognition or type your answers manually.
+- Compatible with Wispr Flow desktop dictation through standard text fields.
+
+### 2. 📄 Intelligent Physical Form Reader
+- Upload existing forms in PDF, JPG, PNG or WEBP format.
+- Process multi-page documents.
+- Extract document text using OCR.
+- Identify form fields and guide users through the information required.
+- Generate a completed document preview while preserving the original form layout where supported.
+
+### 3. 🔐 Personal Information Vault
+- Save personal information for future applications.
+- Reuse previously entered information across forms.
+- Avoid repeatedly entering the same details.
+- Keep sensitive information masked in the interface.
+- Review and confirm information before using it.
+
+### 4. 🤖 Guided AI Form Filling
+- Follow a conversational, one-question-at-a-time workflow.
+- Understand what each field requires.
+- Ask for missing information instead of inventing answers.
+- Skip optional fields when appropriate.
+- Review information before completing the form.
+
+### 5. 🌐 Multiple Form Categories
+Designed to assist with different types of everyday paperwork:
+
+- Aadhaar-related assistance
+- PAN-related forms
+- Bank account applications
+- Post Office forms
+- Scholarship and government scheme applications
+- Educational forms
+- Other unfamiliar physical forms
+
+### 6. 📑 Review and Document Export
+- Review entered information before finalisation.
+- Generate completed PDF documents.
+- Save drafts.
+- Print completed documents.
+- View simulated submission status in the demonstration workflow.
+
+---
+
+## 🔄 How It Works
+
+AwaazSetu follows a simple, guided journey:
+
+| Step | What happens |
+|---|---|
+| 01 — Start | Open AwaazSetu and explore available services. |
+| 02 — Choose | Select a form category or upload a physical document. |
+| 03 — Understand | The assistant analyses the document and identifies relevant fields. |
+| 04 — Speak | Answer questions naturally using voice or text. |
+| 05 — Reuse | Retrieve previously saved information from your Personal Information Vault. |
+| 06 — Review | Verify every answer before completing the document. |
+| 07 — Export | Generate, save or print the completed document. |
+
+**No complicated instructions. No unnecessary repetition. Just a guided conversation.**
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Backend | Node.js, Express.js |
+| Styling | Tailwind CSS |
+| Voice Input | Web Speech API, Wispr Flow compatibility |
+| Voice Output | Browser Speech Synthesis API |
+| OCR | Tesseract.js |
+| PDF Processing | pdfjs-dist, pdf-lib |
+| Document Processing | JSZip, Multer |
+| AI Integration | Google Gemini API (optional) |
+| Validation | Zod |
+| Containerisation | Docker, Docker Compose |
+
+---
+
+## ⚡ Getting Started
+
+The easiest way to run AwaazSetu is using Docker Compose.
+
+### Prerequisites
+
+For the recommended Docker setup:
+
+- Docker Desktop
+- Docker Compose
+
+For local development without Docker:
+
+- Node.js 22 or later
+- npm
+
+### 🐳 Option 1: Run with Docker (Recommended)
+
+You do not need a Gemini API key, `.env` file or external database to run the demonstration version.
+
+**Step 1 — Clone the repository**
+
+```bash
+git clone https://github.com/kapsaanvi02/AwaazSetu.git
+```
+
+**Step 2 — Navigate into the project**
+
+```bash
+cd AwaazSetu
+```
+
+**Step 3 — Start the application**
 
 ```bash
 docker compose up --build
 ```
 
-Then open **http://localhost:3000** in your browser.
+Docker will automatically:
 
-Health endpoint: **http://localhost:3000/api/health**
+- Install the required dependencies.
+- Build the frontend application.
+- Prepare the backend server.
+- Start the application in demonstration mode.
+
+**Step 4 — Open AwaazSetu**
+
+Visit:
+
+[http://localhost:3000](http://localhost:3000)
+
+Health check:
+
+[http://localhost:3000/api/health](http://localhost:3000/api/health)
+
+**That's it! AwaazSetu is ready to use.**
+
+To stop the application:
+
+```bash
+docker compose down
+```
+
+To stop it and remove the associated Docker volume:
+
+```bash
+docker compose down -v
+```
+
+Note: The second command also removes persisted demonstration data.
 
 ---
 
-## Local Development (Without Docker)
+### 💻 Option 2: Run Locally Without Docker
+
+**Step 1 — Clone the repository**
+
+```bash
+git clone https://github.com/kapsaanvi02/AwaazSetu.git
+```
+
+**Step 2 — Navigate into the project**
+
+```bash
+cd AwaazSetu
+```
+
+**Step 3 — Install dependencies**
 
 ```bash
 npm install
+```
+
+**Step 4 — Start the development server**
+
+```bash
 npm run dev
 ```
 
-The Express API server and Vite React frontend run together on **http://localhost:3000**.
+**Step 5 — Open the application**
+
+Visit:
+
+[http://localhost:3000](http://localhost:3000)
+
+The Express API server and Vite-powered React frontend run together.
 
 ---
 
-## Optional AI Configuration
+## 🤖 Optional: Enable Google Gemini AI
 
-By default, AwaazSetu starts in **Local Demonstration Mode** with transparent rule-based PDF/field detection and structured demo form schemas.
-
-To enable optional server-side Google Gemini document analysis and natural-language extraction:
-
-1. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Set `GEMINI_API_KEY=<your-key>` and `ENABLE_AI_ANALYSIS=true`.
-3. Restart the server or run `docker compose up --build`.
-
-API keys are strictly server-side and never exposed to browser code.
-
----
-
-## Testing Voice & Wispr Flow Functionality
-
-1. **Browser Speech Synthesis (Assistant Voice):**
-   - AwaazSetu speaks questions aloud using the browser `window.speechSynthesis` API (`hi-IN` / `en-IN`).
-   - Use **Pause / Resume**, **Replay**, **Stop**, and **Mute** controls directly inside the Guided Assistant view.
-2. **Browser Speech Recognition (Mic Button):**
-   - Click the glowing orange microphone button in supported browsers (Chrome, Edge, Safari) to dictate your answer.
-   - Assistant speech stops automatically before microphone recording starts.
-   - If browser `SpeechRecognition` is unavailable or permission is denied, AwaazSetu displays a clear fallback prompt and lets you type or use Wispr Flow.
-3. **Wispr Flow Desktop Compatibility:**
-   - AwaazSetu uses standard, accessible HTML `<input>` and `<textarea>` controls synced with React state (`onChange` / `onInput`).
-   - Click inside any answer box, activate **Wispr Flow** on your desktop, and speak — your recognized text is inserted directly into the answer field for confirmation before saving.
-
----
-
-## Implemented Features
-
-- **10-Screen End-to-End Citizen Journey:** App Launch, Demo Mobile OTP Login, Home Services Dashboard, Supported Categories & Speak-Your-Requirement Voice Router, Physical Form Reader (multi-page JPG/PNG/WEBP/PDF up to 10 pages + sample blank bank PDF), Form Analysis, Choose Filling Method, Guided Voice State Machine + Live Split Form Preview, Personal Information Vault (masked sensitive fields + consent modal), Supporting Document Upload, Review & Export (`pdf-lib` completed PDF + Save Draft + Print), and Demo Submission Tracking.
-- **Fictional Sample Bank Form:** *Bharat Citizen Savings & Welfare Bank* sample blank PDF generator and analyzer, including locked *For Bank Official Use Only* fields and non-fabricated manual signature blocks.
-- **Backend API (`server.ts`):** Express + Multer + Zod + `pdfjs-dist` + `pdf-lib` + optional `@google/genai`.
-
-## Known Limitations (Hackathon Prototype)
-
-- Simulated OTP (`123456`) and simulated form submission IDs — no real SMS, Aadhaar e-KYC, or official portal submission.
-- Non-sensitive demo profile data is stored in server memory / optional `/app/data/demo-profile.json` volume rather than a production encrypted database.
-- Standard `pdf-lib` fonts render ASCII/Latin characters cleanly in exported PDFs; Devanagari answers typed in Hindi script are preserved in the UI and represented safely in PDF exports.
+AwaazSetu works out of the box in **Local
