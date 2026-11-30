@@ -51,7 +51,7 @@ function getGeminiClient(): GoogleGenAI | null {
     apiKey: process.env.GEMINI_API_KEY!.trim(),
     httpOptions: {
       headers: {
-        'User-Agent': 'aistudio-build',
+        'Content-Type': 'application/json',
       },
     },
   });
